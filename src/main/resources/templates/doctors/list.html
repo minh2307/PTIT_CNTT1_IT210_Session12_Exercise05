@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quán lý bác sí</title>
+    <link rel="stylesheet" href="/med-manager/css/doctor.css">
+</head>
+<body>
+
+<h2>Quán lý bác sí</h2>
+
+<!-- Thêm + tìm kiem -->
+<div>
+    <a href="/med-manager/doctors/add">+ Thêm bác sí</a>
+
+    <form action="/med-manager/doctors/search" method="get" style="display:inline;">
+        <input type="text" name="phone" placeholder="SÐT..." th:value="${searchPhone}">
+        <button type="submit">Tìm</button>
+        <a href="/med-manager/doctors">Reset</a>
+    </form>
+</div>
+
+<!-- Thông báo tìm kiem -->
+<p th:if="${searchPhone}">
+    Kêt quà tìm kiem cho: <b th:text="${searchPhone}"></b>
+</p>
+
+<!-- Báng dõ liêu -->
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <tr>
+        <th>Avatar</th>
+        <th>Mã</th>
+        <th>Tên</th>
+        <th>Chuyên khoa</th>
+        <th>Kinh nghiêm</th>
+        <th>SÐT</th>
+        <th>Hành Ðông</th>
+    </tr>
+
+    <tr th:each="doctor : ${doctors}">
+        <td>
+            <img class="doctor-avatar" th:src="${doctor.avatar}"
+                 onerror="this.src='/med-manager/images/default-doctor.jpg'">
+        </td>
+        <td th:text="${doctor.maBacSi}"></td>
+        <td th:text="${doctor.ten}"></td>
+        <td th:text="${doctor.chuyenKhoa}"></td>
+        <td th:text="${doctor.namKinhNghiem}"></td>
+        <td th:text="${doctor.soDienThoai}"></td>
+        <td>
+            <a th:href="@{/doctors/edit/{id}(id=${doctor.maBacSi})}">Süa</a> |
+            <a th:href="@{/doctors/delete/{id}(id=${doctor.maBacSi})}"
+               onclick="return confirm('Xóa?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+<!-- Không có dõ liêu -->
+<p th:if="${doctors == null}">
+    Không có dõ liêu.
+</p>
+
+</body>
+</html>

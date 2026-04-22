@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${action == 'add' ? 'Thêm Bác Sĩ' : 'Cập Nhật Bác Sĩ'}"></title>
+</head>
+<body>
+
+<h2 th:text="${action == 'add' ? 'Thêm Bác Sĩ' : 'Cập Nhật Bác Sĩ'}"></h2>
+
+<form th:action="${action == 'add' ? '/med-manager/doctors/add' : '/med-manager/doctors/edit/' + doctor.maBacSi}"
+      th:object="${doctor}" method="post">
+
+    <p>
+        Mã:
+        <input type="text" th:field="*{maBacSi}" th:readonly="${action == 'edit'}">
+    </p>
+
+    <p>
+        Tên:
+        <input type="text" th:field="*{ten}">
+    </p>
+
+    <p>
+        Chuyên khoa:
+        <select th:field="*{chuyenKhoa}">
+            <option value="">--Chọn--</option>
+            <option value="Noi">Nội</option>
+            <option value="Ngoai">Ngoại</option>
+            <option value="Tim mach">Tim mạch</option>
+        </select>
+    </p>
+
+    <p>
+        Kinh nghiệm:
+        <input type="number" th:field="*{namKinhNghiem}">
+    </p>
+
+    <p>
+        SĐT:
+        <input type="text" th:field="*{soDienThoai}">
+    </p>
+
+    <p>
+        Ngày vào làm:
+        <input type="date" th:field="*{ngayVaoLam}">
+    </p>
+
+    <p>
+        Địa chỉ:
+        <input type="text" th:field="*{diaChi}">
+    </p>
+
+    <p>
+        Avatar:
+        <input type="text" th:field="*{avatar}">
+    </p>
+
+    <p>
+        <img th:src="${doctor.avatar}" width="80" onerror="this.src='/images/default-doctor.jpg'">
+    </p>
+
+    <button type="submit" th:text="${action == 'add' ? 'Thêm' : 'Cập nhật'}"></button>
+    <a href="/med-manager/doctors">Quay lại</a>
+
+</form>
+
+</body>
+</html>
